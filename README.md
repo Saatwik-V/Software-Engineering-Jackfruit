@@ -27,7 +27,7 @@
 
 ## 📌 Executive Summary
 
-**Jackfruit** is a robust, file compression utility engineered in **Modern C++17**. It implements the **canonical Huffman coding algorithm** to provide bit-for-bit lossless data compression wrapped in a custom binary container format (`.jack`). 
+**Jackfruit** is a robust, file compression utility engineered in **Modern C++17**. It implements **Huffman coding** to provide bit-for-bit lossless data compression wrapped in a custom binary container format (`.jack`). 
 
 Jackfruit delivers a **dual-mode interface**: an intuitive, interactive terminal shell for guided workflows and a scriptable UNIX-style CLI for automation pipelines. Engineered following strict Software Engineering standards (IEEE SRS, SAD, STP), Jackfruit detects corrupted and malformed inputs using **IEEE 802.3 CRC-32 integrity validation**, **AddressSanitizer (ASan)** / **UndefinedBehaviorSanitizer (UBSan)** memory safety, and an automated continuous CI/CD matrix achieving **87.1% test coverage** and a **SonarCloud Grade A Quality Gate**.
 
@@ -40,7 +40,7 @@ Jackfruit delivers a **dual-mode interface**: an intuitive, interactive terminal
 ## 🚀 Features & Capabilities
 
 - **100% Bit-for-Bit Lossless Reconstruction:** Reconstructs uncompressed byte streams with 0-byte divergence verified by binary comparison (`cmp` / `fc.exe /b`).
-- **Canonical Prefix Coding:** Builds optimal prefix trees with deterministic symbol tie-breaking, ensuring identical tree regeneration on any architecture.
+- **Deterministic Prefix Coding:** Builds optimal prefix trees with deterministic symbol tie-breaking, ensuring identical tree regeneration on any architecture.
 - **MSB-First Bitstream Engine:** Custom `BitWriter` and `BitReader` stream bit-level variable-length codes with sub-byte padding management.
 - **Compact Custom Archive Container (`.jack`):** 18-byte big-endian fixed header with sparse symbol frequency serialization for zero bloat on small payloads.
 - **In-Place Header Observability (UC-03):** Inspects compression metrics, ratio, bits-per-symbol, and checksums directly from archive headers without decompressing.
