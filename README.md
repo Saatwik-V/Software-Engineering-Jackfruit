@@ -1,18 +1,14 @@
 <div align="center">
 
 # 🌿 JACKFRUIT
-### High-Performance, Lossless Huffman File Compression Tool
-**Modern C++17 • Memory-Safe • Dual-Interface (Interactive Shell & UNIX CLI) • Built-in CRC-32 Integrity Engine**
+### Lossless Huffman File Compression Tool
+**Modern C++17 • Sanitizer-Tested • Dual-Interface (Interactive Shell & UNIX CLI) • Built-in CRC-32 Integrity Engine**
 
 [![CI Pipeline](https://github.com/Saatwik-V/Software-Engineering-Jackfruit/actions/workflows/ci.yml/badge.svg)](https://github.com/Saatwik-V/Software-Engineering-Jackfruit/actions/workflows/ci.yml)
 [![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit)
 [![SonarCloud Coverage](https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit)
-[![SonarCloud Security](https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit)
-[![SonarCloud Reliability](https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit)
-[![Language](https://img.shields.io/badge/Language-C%2B%2B17-blue.svg?logo=c%2B%2B)](https://en.cppreference.com/w/cpp/17)
 [![Tests](https://img.shields.io/badge/GoogleTest-131%20Passed%20(100%25)-brightgreen.svg)](tests/)
 [![Sanitizers](https://img.shields.io/badge/Sanitizers-ASan%20%7C%20UBSan%20Clean-success.svg)](.github/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v0.2.0--sprint--2-purple.svg)](https://github.com/Saatwik-V/Software-Engineering-Jackfruit/releases/tag/v0.2.0-sprint-2)
 
 <p align="center">
   <a href="#-quick-start">Quick Start</a> •
@@ -31,9 +27,13 @@
 
 ## 📌 Executive Summary
 
-**Jackfruit** is a robust, production-grade file compression utility engineered in **Modern C++17**. It implements the **canonical Huffman coding algorithm** to provide bit-for-bit lossless data compression wrapped in a custom, hardened binary container format (`.jack`). 
+**Jackfruit** is a robust, file compression utility engineered in **Modern C++17**. It implements the **canonical Huffman coding algorithm** to provide bit-for-bit lossless data compression wrapped in a custom binary container format (`.jack`). 
 
-Jackfruit delivers a **dual-mode interface**: an intuitive, interactive terminal shell for guided workflows and a scriptable UNIX-style CLI for automation pipelines. Engineered following strict Software Engineering standards (IEEE SRS, SAD, STP), Jackfruit guarantees resilience against bit flips and malformed inputs through hardware-accelerated **IEEE 802.3 CRC-32 integrity validation**, full **AddressSanitizer (ASan)** / **UndefinedBehaviorSanitizer (UBSan)** memory safety, and an automated continuous CI/CD matrix achieving **87.1% test coverage** and a **SonarCloud Grade A Quality Gate**.
+Jackfruit delivers a **dual-mode interface**: an intuitive, interactive terminal shell for guided workflows and a scriptable UNIX-style CLI for automation pipelines. Engineered following strict Software Engineering standards (IEEE SRS, SAD, STP), Jackfruit detects corrupted and malformed inputs using **IEEE 802.3 CRC-32 integrity validation**, **AddressSanitizer (ASan)** / **UndefinedBehaviorSanitizer (UBSan)** memory safety, and an automated continuous CI/CD matrix achieving **87.1% test coverage** and a **SonarCloud Grade A Quality Gate**.
+
+---
+
+**My role (Saatwik):** project lead and architecture; owner of the compression use case (frequency table, Huffman tree, bit writer, encoder and interactive menu).
 
 ---
 
@@ -44,24 +44,11 @@ Jackfruit delivers a **dual-mode interface**: an intuitive, interactive terminal
 - **MSB-First Bitstream Engine:** Custom `BitWriter` and `BitReader` stream bit-level variable-length codes with sub-byte padding management.
 - **Compact Custom Archive Container (`.jack`):** 18-byte big-endian fixed header with sparse symbol frequency serialization for zero bloat on small payloads.
 - **In-Place Header Observability (UC-03):** Inspects compression metrics, ratio, bits-per-symbol, and checksums directly from archive headers without decompressing.
-- **Hardware-Grade Data Integrity & Tamper Detection (UC-04):** Computes and verifies 32-bit CRC polynomials (`0xEDB88320`) to flag corrupted or truncated bitstreams with diagnostic exit codes.
+- **Data Integrity & Tamper Detection (UC-04):** Computes and verifies 32-bit CRC polynomials (`0xEDB88320`) to flag corrupted or truncated bitstreams with diagnostic exit codes.
 - **Dual User Experience:**
   - **Interactive Terminal Shell:** Numbered, human-friendly TUI with colorized diagnostic reports.
   - **Scriptable POSIX CLI:** Direct subcommands (`compress`, `decompress`, `stat`, `validate`) designed for shell scripting and CI automation.
-- **Military-Grade Robustness:** Hardened with an automated 5-suite continuous malformed fuzzing engine protecting against integer overflows, buffer truncations, and malicious frequency maps.
-
----
-
-## 👥 Team Ownership & Roles
-
-Jackfruit was engineered by a team of 4 software engineers under **Course UE24CS341A (Software Engineering)**:
-
-| Member | Primary Use Case Owned | Secondary Leadership Role | Key Modules Owned |
-|---|---|---|---|
-| **Saatwik** | **UC-01: Compress File** | **Project Lead & Architecture** | `FrequencyTable`, `HuffmanTree`, `BitWriter`, `Encoder`, Interactive Menu Shell |
-| **Tanmayi** | **UC-02: Decompress File** | **Testing & Quality Lead** | `BitReader`, `Decoder`, GoogleTest Suite, Automated Coverage (`gcov`/`lcov`) |
-| **Yuvraj** | **UC-03: Inspect Statistics** | **DevOps & CI/CD Lead** | `ArchiveWriter`, `ArchiveReader`, `StatisticsEngine`, SonarCloud, Linux Release Packaging |
-| **Vibhav** | **UC-04: Validate Integrity** | **Security & Robustness Lead** | `CRC32`, `IntegrityValidator`, ASan/UBSan Sanitizers, Continuous Malformed Fuzz Suite |
+- **Robustness:** Tested with an automated 5-suite continuous malformed fuzzing engine protecting against integer overflows, buffer truncations, and malicious frequency maps.
 
 ---
 
@@ -304,6 +291,19 @@ All formal engineering artifacts are versioned directly in the repository:
 
 ---
 
+## 👥 Team Ownership & Roles
+
+Jackfruit was engineered by a team of 4 software engineers under **Course UE24CS341A (Software Engineering)**:
+
+| Member | Primary Use Case Owned | Secondary Leadership Role | Key Modules Owned |
+|---|---|---|---|
+| **Saatwik** | **UC-01: Compress File** | **Project Lead & Architecture** | `FrequencyTable`, `HuffmanTree`, `BitWriter`, `Encoder`, Interactive Menu Shell |
+| **Tanmayi** | **UC-02: Decompress File** | **Testing & Quality Lead** | `BitReader`, `Decoder`, GoogleTest Suite, Automated Coverage (`gcov`/`lcov`) |
+| **Yuvraj** | **UC-03: Inspect Statistics** | **DevOps & CI/CD Lead** | `ArchiveWriter`, `ArchiveReader`, `StatisticsEngine`, SonarCloud, Linux Release Packaging |
+| **Vibhav** | **UC-04: Validate Integrity** | **Security & Robustness Lead** | `CRC32`, `IntegrityValidator`, ASan/UBSan Sanitizers, Continuous Malformed Fuzz Suite |
+
+---
+
 ## 🔒 License & Academic Integrity
 
-This project was developed for **UE24CS341A: Software Engineering** at PES University. It is distributed for educational and academic review under the MIT License.
+This project was developed for **UE24CS341A: Software Engineering** at PES University. It is shared for educational and academic review.
