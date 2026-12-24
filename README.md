@@ -9,11 +9,11 @@
 <b>Team project</b> (4 people) &nbsp;·&nbsp; <b>My part:</b> project lead, architecture and the compressor &nbsp;·&nbsp; <a href="docs/GUIDE.md">Technical guide</a>
 </p>
 
-## Watch it in under a minute
+## Watch the walkthrough
 
-https://github.com/user-attachments/assets/d79c0eb5-2b55-4b3a-88ff-99a933b36f6b
+https://github.com/user-attachments/assets/34623940-ccfe-4cde-8d97-241c70be722f
 
-<sub>Cut from the team's two-minute Sprint 2 recording and sped up. The full recordings are in [`docs/media/`](docs/media/).</sub>
+<sub>About 90 seconds: the problem, the approach, how it fits together, then real proof from the team's terminal recording (compress, decompress, verify). The bit-length bars in the animation are illustrative. The full recordings are in [`docs/media/`](docs/media/).</sub>
 
 ## What it does
 
