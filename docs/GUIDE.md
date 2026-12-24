@@ -6,7 +6,7 @@
 ### Lossless Huffman File Compression Tool
 **Modern C++17 • Sanitizer-Tested • Dual-Interface (Interactive Shell & UNIX CLI) • Built-in CRC-32 Integrity Engine**
 
-[![CI Pipeline](https://github.com/Saatwik-V/Software-Engineering-Jackfruit/actions/workflows/ci.yml/badge.svg)](https://github.com/Saatwik-V/Software-Engineering-Jackfruit/actions/workflows/ci.yml)
+[![CI Pipeline](https://github.com/Saatwik-V/huffman-file-compressor/actions/workflows/ci.yml/badge.svg)](https://github.com/Saatwik-V/huffman-file-compressor/actions/workflows/ci.yml)
 [![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit)
 [![SonarCloud Coverage](https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit)
 [![Tests](https://img.shields.io/badge/GoogleTest-131%20Passed%20(100%25)-brightgreen.svg)](../tests/)
@@ -75,8 +75,8 @@ Both official video milestones are tracked and directly viewable in the reposito
 ### 1. Clone & Build
 ```bash
 # Clone the repository
-git clone https://github.com/Saatwik-V/Software-Engineering-Jackfruit.git
-cd Software-Engineering-Jackfruit
+git clone https://github.com/Saatwik-V/huffman-file-compressor.git
+cd huffman-file-compressor
 
 # Configure & build in Release mode (parallelized)
 cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -231,7 +231,7 @@ Verified on a 5.0 MB benchmark dataset across Linux and macOS architectures:
 ## 📂 Project Architecture
 
 ```
-Software-Engineering-Jackfruit/
+huffman-file-compressor/
 ├── include/                     # Public modular headers
 │   ├── archive/                 # ArchiveWriter, ArchiveReader, Header
 │   ├── cli/                     # Menu shell & command dispatcher

@@ -63,7 +63,7 @@ The project is governed by a 2-Part evaluation structure:
 ---
 
 ### Phase 2: Backlog & Story Point Setup (ETA: 12th Oct 2026)
-- [x] **GitHub Project Linked:** Project board `Jackfruit Huffman Compressor` (Project 3) created and linked to `Software-Engineering-Jackfruit` repository.
+- [x] **GitHub Project Linked:** Project board `Jackfruit Huffman Compressor` (Project 3) created and linked to the `huffman-file-compressor` repository (formerly `Software-Engineering-Jackfruit`).
 - [x] **Custom Fields & Views Configured:**
   - `Story Points` field enabled using Fibonacci sequence (`1, 2, 3, 5, 8`).
   - `Sprint` field configured (`Sprint 1`, `Sprint 2`, `Backlog`).
