@@ -1,4 +1,7 @@
-<img src="docs/assets/banner.svg" width="100%" alt="Jackfruit: a lossless Huffman file compressor with a menu and a command line">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/assets/banner-phone.svg">
+  <img src="docs/assets/banner.svg" width="100%" alt="Jackfruit: a lossless Huffman file compressor with a menu and a command line">
+</picture>
 
 <p align="center">
 <br>
@@ -32,7 +35,10 @@ It runs two ways: a numbered menu for guided use, and `compress`, `decompress`, 
 
 ## How it works
 
-<img src="docs/assets/flow.svg" width="100%" alt="File to frequency table to Huffman tree to bit stream to .jack archive with CRC-32">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/assets/flow-phone.svg">
+  <img src="docs/assets/flow.svg" width="100%" alt="File to frequency table to Huffman tree to bit stream to .jack archive with CRC-32">
+</picture>
 
 Common bytes get short codes and rare bytes get long ones. Ties are broken the same way every time, so the tree rebuilds identically from the stored frequency table. The 18-byte header holds the original size and the CRC-32 of the original file.
 
