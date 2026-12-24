@@ -1,11 +1,11 @@
 <picture>
   <source media="(max-width: 640px)" srcset="docs/assets/banner-phone.svg">
-  <img src="docs/assets/banner.svg" width="100%" alt="Jackfruit: a lossless Huffman file compressor with a menu and a command line">
+  <img src="docs/assets/banner.svg" width="100%" alt="Huffman Compressor: a lossless Huffman file compressor with a menu and a command line">
 </picture>
 
 <p align="center">
 <br>
-<a href="https://github.com/Saatwik-V/Software-Engineering-Jackfruit/actions/workflows/ci.yml"><img src="https://github.com/Saatwik-V/Software-Engineering-Jackfruit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/Saatwik-V/huffman-file-compressor/actions/workflows/ci.yml"><img src="https://github.com/Saatwik-V/huffman-file-compressor/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://sonarcloud.io/summary/new_code?id=Saatwik-V_Software-Engineering-Jackfruit"><img src="https://sonarcloud.io/api/project_badges/measure?project=Saatwik-V_Software-Engineering-Jackfruit&metric=alert_status" alt="SonarCloud quality gate"></a>
 <img src="https://img.shields.io/badge/GoogleTest-131_tests-brightgreen" alt="131 tests">
 <br><br>
@@ -14,13 +14,13 @@
 
 ## Watch the walkthrough
 
-https://github.com/user-attachments/assets/34623940-ccfe-4cde-8d97-241c70be722f
+https://github.com/user-attachments/assets/2108b4c3-8539-4448-ae69-4a03abd4b5f9
 
 <sub>About 90 seconds: the problem, the approach, how it fits together, then real proof from the team's terminal recording (compress, decompress, verify). The bit-length bars in the animation are illustrative. The full recordings are in [`docs/media/`](docs/media/).</sub>
 
 ## What it does
 
-Jackfruit shrinks a file with Huffman coding and gives back the exact same bytes when you decompress it. The archive carries a checksum, so a damaged or cut-off file is caught instead of silently producing garbage.
+Huffman Compressor (project codename Jackfruit) shrinks a file with Huffman coding and gives back the exact same bytes when you decompress it. The archive carries a checksum, so a damaged or cut-off file is caught instead of silently producing garbage.
 
 <table>
   <tr>
@@ -59,8 +59,8 @@ Measurements and logs: [performance baseline](docs/validation/performance-baseli
 You need a C++17 compiler and CMake 3.14 or newer.
 
 ```bash
-git clone https://github.com/Saatwik-V/Software-Engineering-Jackfruit.git
-cd Software-Engineering-Jackfruit
+git clone https://github.com/Saatwik-V/huffman-file-compressor.git
+cd huffman-file-compressor
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 
